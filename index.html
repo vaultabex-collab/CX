@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currency Exchange</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background glows -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="live-indicator">
+        <span class="live-dot"></span>
+        <span>Live Rates</span>
+      </div>
+      <h1 class="title">Currency<span class="accent">Exchange</span></h1>
+      <p class="subtitle">Real-time conversion rates for 50+ global currencies</p>
+    </header>
+
+    <div class="pulse-line"><div class="pulse-glow"></div></div>
+
+    <!-- Converter -->
+    <main class="converter">
+
+      <!-- From -->
+      <div class="input-panel" id="from-panel">
+        <div class="panel-top">
+          <span class="panel-label">FROM</span>
+          <button class="currency-btn" id="from-btn" onclick="openSelector('from')">
+            <span id="from-code">USD</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+        </div>
+        <input type="text" inputmode="decimal" id="from-input" class="amount-input" placeholder="0" oninput="onFromChange()" />
+        <p class="currency-name" id="from-name">US Dollar</p>
+      </div>
+
+      <!-- Swap -->
+      <div class="swap-wrapper">
+        <button class="swap-btn" id="swap-btn" onclick="swapCurrencies()" title="Swap currencies">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+        </button>
+      </div>
+
+      <!-- To -->
+      <div class="input-panel" id="to-panel">
+        <div class="panel-top">
+          <span class="panel-label">TO</span>
+          <button class="currency-btn" id="to-btn" onclick="openSelector('to')">
+            <span id="to-code">EUR</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+        </div>
+        <input type="text" inputmode="decimal" id="to-input" class="amount-input" placeholder="0" readonly />
+        <p class="currency-name" id="to-name">Euro</p>
+      </div>
+    </main>
+
+    <!-- Rate Info -->
+    <div class="rate-info" id="rate-info">
+      <div class="rate-left">
+        <div class="rate-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+        </div>
+        <div>
+          <p id="rate-text" class="rate-text">1 USD = — EUR</p>
+          <p id="rate-time" class="rate-time"></p>
+        </div>
+      </div>
+      <button class="refresh-btn" onclick="fetchRates()" id="refresh-btn">
+        <svg id="refresh-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+        Refresh
+      </button>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-card" id="chart-card" style="display:none">
+      <div class="chart-header">
+        <span class="chart-label">7-Day Trend</span>
+        <span class="chart-change" id="chart-change">+0.00%</span>
+      </div>
+      <svg id="sparkline" viewBox="0 0 800 120" preserveAspectRatio="none" class="sparkline"></svg>
+    </div>
+
+    <!-- Popular Pairs -->
+    <div class="popular-section">
+      <p class="popular-label">POPULAR PAIRS</p>
+      <div class="popular-grid" id="popular-grid">
+        <button class="pair-btn" onclick="setPair('USD','EUR')">USD/EUR</button>
+        <button class="pair-btn" onclick="setPair('USD','GBP')">USD/GBP</button>
+        <button class="pair-btn" onclick="setPair('EUR','JPY')">EUR/JPY</button>
+        <button class="pair-btn" onclick="setPair('GBP','USD')">GBP/USD</button>
+        <button class="pair-btn" onclick="setPair('USD','JPY')">USD/JPY</button>
+        <button class="pair-btn" onclick="setPair('AUD','USD')">AUD/USD</button>
+      </div>
+    </div>
+
+    <div class="pulse-line"><div class="pulse-glow"></div></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="live-indicator">
+        <span class="live-dot"></span>
+        <span>ExchangeRate API</span>
+      </div>
+      <span>© 2025 CurrencyExchange</span>
+    </footer>
+  </div>
+
+  <!-- Currency Selector Overlay -->
+  <div class="overlay" id="overlay" onclick="closeSelector()">
+    <div class="selector-modal" onclick="event.stopPropagation()">
+      <div class="selector-header">
+        <h2 class="selector-title">Select Currency</h2>
+        <button class="close-btn" onclick="closeSelector()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="search-wrapper">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="search-input" class="search-input" placeholder="Search currencies..." oninput="filterCurrencies()" />
+      </div>
+      <div class="currency-list" id="currency-list"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html> 
